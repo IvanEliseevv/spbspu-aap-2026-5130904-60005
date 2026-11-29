@@ -15,7 +15,7 @@ namespace eliseev
   const double REG_R = 3.0;
   const int REG_ANGLES = 6;
 
-  void print_shape_info(const Shape* shape, const char* name)
+  void printshapeinfo(const Shape* shape, const char* name)
   {
     const rectangle_t frame = shape->getFrameRect();
     std::cout << name << ":\n"
@@ -24,7 +24,7 @@ namespace eliseev
               << ", h=" << frame.height << "\n";
   }
 
-  void print_all_shapes(const Shape* const* shapes, size_t count)
+  void printallshapes(const Shape* const* shapes, size_t count)
   {
     double total_area = DEFAULT_0;
     double min_x = INIT_MIN;
@@ -66,7 +66,7 @@ namespace eliseev
               << "), w=" << (max_x - min_x) << ", h=" << (max_y - min_y) << "\n\n";
   }
 
-  void scale_shapes(Shape** shapes, size_t count, const point_t& center, double k)
+  void scaleshapes(Shape** shapes, size_t count, const point_t& center, double k)
   {
     for (size_t i = 0; i < count; ++i)
     {
@@ -97,10 +97,10 @@ int main()
     const size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
     std::cout << "Before scaling:\n";
-    print_shape_info(&rect, "Rectangle");
-    print_shape_info(&ellipse, "Ellipse");
-    print_shape_info(&hexagon, "Regular");
-    print_all_shapes(shapes, count);
+    printshapeinfo(&rect, "Rectangle");
+    printshapeinfo(&ellipse, "Ellipse");
+    printshapeinfo(&hexagon, "Regular");
+    printallshapes(shapes, count);
 
     double cx = DEFAULT_0;
     double cy = DEFAULT_0;
@@ -113,13 +113,13 @@ int main()
       return 1;
     }
 
-    scale_shapes(shapes, count, {cx, cy}, k);
+    scaleshapes(shapes, count, {cx, cy}, k);
 
     std::cout << "\nAfter scaling by " << k << " around (" << cx << ", " << cy << "):\n";
-    print_shape_info(&rect, "Rectangle");
-    print_shape_info(&ellipse, "Ellipse");
-    print_shape_info(&hexagon, "Regular");
-    print_all_shapes(shapes, count);
+    printshapeinfo(&rect, "Rectangle");
+    printshapeinfo(&ellipse, "Ellipse");
+    printshapeinfo(&hexagon, "Regular");
+    printallshapes(shapes, count);
   }
   catch (const std::exception& e)
   {
