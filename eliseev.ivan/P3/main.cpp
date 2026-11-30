@@ -1,12 +1,15 @@
 #include <iostream>
 #include <fstream>
 #include <new>
+
 namespace eliseev
 {
-  const int ERROR_INVALID_ARGS = 1;
-  const int ERROR_ALLOCATION = 2;
-  const int ERROR_FILE = 3;
-  const int ERROR_EXTRA_DATA = 4;
+  const int ERROR_INVALID_INPUT = 1;
+  const int ERROR_CALCULATION_FAILED = 2;
+
+  const int EXPECTED_ARGC = 4;
+  const int MODE_FIXED = 1;
+  const size_t MAX_FIXED_SIZE = 100000000000;
 
   int* createMatrix(size_t rows, size_t cols)
   {
@@ -14,7 +17,7 @@ namespace eliseev
     int* const matrix = new (std::nothrow) int[total];
     if (matrix == nullptr)
     {
-      throw ERROR_ALLOCATION;
+      throw ERROR_CALCULATION_FAILED;
     }
     return matrix;
   }
@@ -23,7 +26,7 @@ namespace eliseev
   {
     if (!(in >> rows >> cols))
     {
-      throw ERROR_FILE;
+      throw ERROR_INVALID_INPUT;
     }
   }
 
@@ -35,7 +38,7 @@ namespace eliseev
       {
         if (!(in >> matrix[i * cols + j]))
         {
-          throw ERROR_FILE;
+          throw ERROR_INVALID_INPUT;
         }
       }
     }
@@ -43,7 +46,7 @@ namespace eliseev
     char c = '\0';
     if (in >> c)
     {
-      throw ERROR_EXTRA_DATA;
+      throw ERROR_INVALID_INPUT;
     }
   }
 
@@ -72,26 +75,19 @@ namespace eliseev
   size_t countNonZeroDiagonals(const int* matrix, size_t rows, size_t cols)
   {
     size_t count = 0;
-    const long long rows_ll = rows;
-    const long long cols_ll = cols;
 
-    for (long long d = -(cols_ll - 1); d <= (rows_ll - 1); ++d)
+    for (size_t k = 0; k < rows + cols - 1; ++k)
     {
       bool has_zero = false;
       for (size_t i = 0; i < rows; ++i)
       {
-        const long long i_ll = i;
-        const long long j = i_ll - d;
-
-        if (j < 0 || j >= cols_ll)
+        if (k >= i && (k - i) < cols)
         {
-          continue;
-        }
-
-        if (matrix[i * cols + j] == 0)
-        {
-          has_zero = true;
-          break;
+          if (matrix[i * cols + (k - i)] == 0)
+          {
+            has_zero = true;
+            break;
+          }
         }
       }
       if (!has_zero)
@@ -102,10 +98,18 @@ namespace eliseev
     return count;
   }
 
+  void processMatrix(const int* matrix, size_t rows, size_t cols, std::ofstream& out)
+  {
+    const size_t var9 = countColsNoSame(matrix, rows, cols);
+    const size_t var18 = countNonZeroDiagonals(matrix, rows, cols);
+
+    out << var9 << '\n';
+    out << var18 << '\n';
+  }
+
   void runFixed(std::ifstream& in, std::ofstream& out)
   {
-    const size_t MAX = 10000;
-    int flat[MAX];
+    int flat[MAX_FIXED_SIZE];
 
     size_t rows = 0, cols = 0;
     readSizes(in, rows, cols);
@@ -115,18 +119,13 @@ namespace eliseev
       return;
     }
 
-    if (rows > MAX / cols)
+    if (rows > MAX_FIXED_SIZE / cols)
     {
-      throw ERROR_FILE;
+      throw ERROR_INVALID_INPUT;
     }
 
     readMatrix(in, flat, rows, cols);
-
-    const size_t var9 = countColsNoSame(flat, rows, cols);
-    const size_t var18 = countNonZeroDiagonals(flat, rows, cols);
-
-    out << var9 << '\n';
-    out << var18 << '\n';
+    processMatrix(flat, rows, cols, out);
   }
 
   void runDynamic(std::ifstream& in, std::ofstream& out)
@@ -151,11 +150,7 @@ namespace eliseev
       throw e;
     }
 
-    const size_t var9 = countColsNoSame(matrix, rows, cols);
-    const size_t var18 = countNonZeroDiagonals(matrix, rows, cols);
-
-    out << var9 << '\n';
-    out << var18 << '\n';
+    processMatrix(matrix, rows, cols, out);
 
     delete[] matrix;
   }
@@ -164,15 +159,15 @@ namespace eliseev
   {
     if (!s || !*s)
     {
-      throw ERROR_INVALID_ARGS;
+      throw ERROR_INVALID_INPUT;
     }
     if (s[0] != '1' && s[0] != '2')
     {
-      throw ERROR_INVALID_ARGS;
+      throw ERROR_INVALID_INPUT;
     }
     if (s[1] != '\0')
     {
-      throw ERROR_INVALID_ARGS;
+      throw ERROR_INVALID_INPUT;
     }
     return s[0] - '0';
   }
@@ -184,9 +179,9 @@ int main(int argc, char* argv[])
 
   try
   {
-    if (argc != 4)
+    if (argc != EXPECTED_ARGC)
     {
-      throw ERROR_INVALID_ARGS;
+      throw ERROR_INVALID_INPUT;
     }
 
     const int num = parseNum(argv[1]);
@@ -194,15 +189,15 @@ int main(int argc, char* argv[])
     std::ifstream in(argv[2]);
     if (!in.is_open())
     {
-      throw ERROR_FILE;
+      throw ERROR_INVALID_INPUT;
     }
     std::ofstream out(argv[3]);
     if (!out.is_open())
     {
-      throw ERROR_FILE;
+      throw ERROR_INVALID_INPUT;
     }
 
-    if (num == 1)
+    if (num == MODE_FIXED)
     {
       runFixed(in, out);
     }
