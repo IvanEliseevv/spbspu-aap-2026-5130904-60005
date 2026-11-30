@@ -9,7 +9,7 @@ namespace eliseev
 
   const int EXPECTED_ARGC = 4;
   const int MODE_FIXED = 1;
-  const size_t MAX_FIXED_SIZE = 100000000000;
+  const size_t MAX_FIXED_SIZE = 10000;
 
   int* createMatrix(size_t rows, size_t cols)
   {
@@ -25,6 +25,10 @@ namespace eliseev
   void readSizes(std::ifstream& in, size_t& rows, size_t& cols)
   {
     if (!(in >> rows >> cols))
+    {
+      throw ERROR_INVALID_INPUT;
+    }
+    if (rows == 0 || cols == 0)
     {
       throw ERROR_INVALID_INPUT;
     }
@@ -109,15 +113,10 @@ namespace eliseev
 
   void runFixed(std::ifstream& in, std::ofstream& out)
   {
-    int flat[MAX_FIXED_SIZE];
+    static int flat[MAX_FIXED_SIZE];
 
     size_t rows = 0, cols = 0;
     readSizes(in, rows, cols);
-
-    if (rows == 0 || cols == 0)
-    {
-      return;
-    }
 
     if (rows > MAX_FIXED_SIZE / cols)
     {
@@ -132,11 +131,6 @@ namespace eliseev
   {
     size_t rows = 0, cols = 0;
     readSizes(in, rows, cols);
-
-    if (rows == 0 || cols == 0)
-    {
-      return;
-    }
 
     int* const matrix = createMatrix(rows, cols);
 
