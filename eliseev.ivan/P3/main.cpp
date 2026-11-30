@@ -28,10 +28,6 @@ namespace eliseev
     {
       throw ERROR_INVALID_INPUT;
     }
-    if (rows == 0 || cols == 0)
-    {
-      throw ERROR_INVALID_INPUT;
-    }
   }
 
   void readMatrix(std::ifstream& in, int* matrix, size_t rows, size_t cols)
@@ -118,6 +114,11 @@ namespace eliseev
     size_t rows = 0, cols = 0;
     readSizes(in, rows, cols);
 
+    if (rows == 0 || cols == 0)
+    {
+      return;
+    }
+
     if (rows > MAX_FIXED_SIZE / cols)
     {
       throw ERROR_INVALID_INPUT;
@@ -131,6 +132,11 @@ namespace eliseev
   {
     size_t rows = 0, cols = 0;
     readSizes(in, rows, cols);
+
+    if (rows == 0 || cols == 0)
+    {
+      return;
+    }
 
     int* const matrix = createMatrix(rows, cols);
 
