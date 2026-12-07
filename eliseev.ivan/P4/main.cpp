@@ -3,7 +3,7 @@
 #include <cstdlib>
 #include <limits>
 #include <stdexcept>
-
+//таовыптвытмловдмлтвыомвытмлвдвтмьвы
 namespace eliseev {
 
   const int ERROR_EMPTY_INPUT = 1;
