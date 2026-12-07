@@ -1,7 +1,7 @@
 #include <iostream>
 #include <limits>
 #include <stdexcept>
-
+//че захерь не рботает комит
 namespace eliseev
 {
   const int ERROR_INVALID_INPUT = 1;
