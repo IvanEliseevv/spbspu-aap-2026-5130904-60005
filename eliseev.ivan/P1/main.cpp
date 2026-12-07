@@ -113,7 +113,7 @@ int main()
     SubMax sub_max;
     CntMax cnt_max;
     const size_t props_size = 2;
-    ISeqProperty* props[props_size] = {&sub_max, &cnt_max};
+    ISeqProperty* const props[props_size] = {&sub_max, &cnt_max};
 
     int value = 0;
     bool input_error = false;
