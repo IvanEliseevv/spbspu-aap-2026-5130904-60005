@@ -79,7 +79,7 @@ char *readLine(std::istream &in) {
   buf[len] = '\0';
   return buf;
 }
-} // namespace eliseev
+}
 
 int main() {
   using namespace eliseev;
