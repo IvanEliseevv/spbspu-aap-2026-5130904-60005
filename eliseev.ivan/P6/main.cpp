@@ -12,8 +12,8 @@ namespace eliseev
     const rectangle_t frame = shape.getFrameRect();
     std::cout << name << ":\n"
               << "  Area: " << shape.getArea() << "\n"
-              << "  FrameRect: pos(" << frame.pos.x << ", " << frame.pos.y
-              << "), w=" << frame.width << ", h=" << frame.height << "\n";
+              << "  FrameRect: pos(" << frame.pos.x << ", " << frame.pos.y << "), w=" << frame.width
+              << ", h=" << frame.height << "\n";
   }
 
   void printCompositeInfo(const CompositeShape& shapes, const char* name)
@@ -24,8 +24,8 @@ namespace eliseev
     if (!shapes.empty())
     {
       const rectangle_t frame = shapes.getFrameRect();
-      std::cout << "  FrameRect: pos(" << frame.pos.x << ", " << frame.pos.y
-                << "), w=" << frame.width << ", h=" << frame.height << "\n";
+      std::cout << "  FrameRect: pos(" << frame.pos.x << ", " << frame.pos.y << "), w=" << frame.width
+                << ", h=" << frame.height << "\n";
     }
   }
 }
@@ -46,7 +46,6 @@ int main()
 
     CompositeShape figures;
     figures.append(rectangle);
-    figures.append(inner); // Вложенная составная фигура хранится полиморфно.
 
     std::cout << "Before scaling:\n";
     printCompositeInfo(figures, "Composite shape");

@@ -131,37 +131,55 @@ namespace eliseev
 
   Shape& CompositeShape::first()
   {
-    if (empty()) throw std::out_of_range("CompositeShape is empty");
+    if (empty())
+    {
+      throw std::out_of_range("CompositeShape is empty");
+    }
     return *shapes_[0];
   }
 
   const Shape& CompositeShape::first() const
   {
-    if (empty()) throw std::out_of_range("CompositeShape is empty");
+    if (empty())
+    {
+      throw std::out_of_range("CompositeShape is empty");
+    }
     return *shapes_[0];
   }
 
   Shape& CompositeShape::last()
   {
-    if (empty()) throw std::out_of_range("CompositeShape is empty");
+    if (empty())
+    {
+      throw std::out_of_range("CompositeShape is empty");
+    }
     return *shapes_[size_ - 1];
   }
 
   const Shape& CompositeShape::last() const
   {
-    if (empty()) throw std::out_of_range("CompositeShape is empty");
+    if (empty())
+    {
+      throw std::out_of_range("CompositeShape is empty");
+    }
     return *shapes_[size_ - 1];
   }
 
   Shape& CompositeShape::at(std::size_t index)
   {
-    if (index >= size_) throw std::out_of_range("CompositeShape::at: index is out of range");
+    if (index >= size_)
+    {
+      throw std::out_of_range("CompositeShape::at: index is out of range");
+    }
     return *shapes_[index];
   }
 
   const Shape& CompositeShape::at(std::size_t index) const
   {
-    if (index >= size_) throw std::out_of_range("CompositeShape::at: index is out of range");
+    if (index >= size_)
+    {
+      throw std::out_of_range("CompositeShape::at: index is out of range");
+    }
     return *shapes_[index];
   }
 
@@ -177,7 +195,10 @@ namespace eliseev
 
   void CompositeShape::remove(std::size_t index)
   {
-    if (index >= size_) throw std::out_of_range("CompositeShape::remove: index is out of range");
+    if (index >= size_)
+    {
+      throw std::out_of_range("CompositeShape::remove: index is out of range");
+    }
 
     delete shapes_[index];
     for (std::size_t i = index + 1; i < size_; ++i)
@@ -189,12 +210,18 @@ namespace eliseev
 
   void CompositeShape::dropFirst()
   {
-    if (!empty()) remove(0);
+    if (!empty())
+    {
+      remove(0);
+    }
   }
 
   void CompositeShape::dropLast()
   {
-    if (!empty()) remove(size_ - 1);
+    if (!empty())
+    {
+      remove(size_ - 1);
+    }
   }
 
   void CompositeShape::clear()
@@ -228,7 +255,10 @@ namespace eliseev
 
   rectangle_t CompositeShape::getFrameRect() const
   {
-    if (empty()) throw std::logic_error("Cannot get frame rectangle of an empty CompositeShape");
+    if (empty())
+    {
+      throw std::logic_error("Cannot get frame rectangle of an empty CompositeShape");
+    }
 
     const rectangle_t first_frame = shapes_[0]->getFrameRect();
     double min_x = first_frame.pos.x - first_frame.width / 2.0;
@@ -245,8 +275,7 @@ namespace eliseev
       max_y = std::max(max_y, frame.pos.y + frame.height / 2.0);
     }
 
-    return {max_x - min_x, max_y - min_y,
-      {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
+    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
   }
 
   void CompositeShape::move(double dx, double dy)
@@ -259,15 +288,24 @@ namespace eliseev
 
   void CompositeShape::move(const point_t& pos)
   {
-    if (empty()) throw std::logic_error("Cannot move an empty CompositeShape to a point");
+    if (empty())
+    {
+      throw std::logic_error("Cannot move an empty CompositeShape to a point");
+    }
     const point_t current = getFrameRect().pos;
     move(pos.x - current.x, pos.y - current.y);
   }
 
   void CompositeShape::scale(double k)
   {
-    if (k <= 0.0) throw std::invalid_argument("Scale factor must be positive");
-    if (empty()) throw std::logic_error("Cannot scale an empty CompositeShape");
+    if (k <= 0.0)
+    {
+      throw std::invalid_argument("Scale factor must be positive");
+    }
+    if (empty())
+    {
+      throw std::logic_error("Cannot scale an empty CompositeShape");
+    }
 
     const point_t center = getFrameRect().pos;
     for (std::size_t i = 0; i < size_; ++i)

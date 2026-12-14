@@ -136,10 +136,22 @@ namespace eliseev
       const double x = radius_ * std::cos(angle);
       const double y = radius_ * std::sin(angle);
 
-      if (x < min_x) min_x = x;
-      if (x > max_x) max_x = x;
-      if (y < min_y) min_y = y;
-      if (y > max_y) max_y = y;
+      if (x < min_x)
+      {
+        min_x = x;
+      }
+      if (x > max_x)
+      {
+        max_x = x;
+      }
+      if (y < min_y)
+      {
+        min_y = y;
+      }
+      if (y > max_y)
+      {
+        max_y = y;
+      }
     }
 
     return {max_x - min_x, max_y - min_y, pos_};
