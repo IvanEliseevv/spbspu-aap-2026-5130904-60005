@@ -5,148 +5,126 @@
 #include <iostream>
 #include <limits>
 
-namespace poddubnyj
-{
-constexpr int ok = 0;
-constexpr int fail = 1;
-constexpr std::size_t initialCapacity = 16;
+namespace poddubnyj {
+  const int OK = 0;
+  const int FAIL = 1;
+  const std::size_t INITIAL_CAPACITY = 16;
 
-int read(std::istream &in, char *&source, std::size_t &length) noexcept
+  int readLine(std::istream &in, char *&source, std::size_t &length);
+  char *removeLatin(char *dest, const char *source) noexcept;
+  char *mixStrings(char *dest, const char *first, const char *second) noexcept;
+}
+
+int poddubnyj::readLine(std::istream &in, char *&source, std::size_t &length)
 {
-  std::size_t capacity = initialCapacity;
-  source = static_cast<char *>(std::malloc(capacity));
-  if (source == nullptr)
-  {
-    return fail;
+  std::size_t capacity = INITIAL_CAPACITY;
+  source = static_cast< char * >(std::malloc(capacity));
+  if (source == nullptr) {
+    return FAIL;
   }
+
   length = 0;
   char symbol = 0;
-  while (in.get(symbol) && symbol != '\n')
-  {
-    if (length + 1 >= capacity)
-    {
-      if (capacity > std::numeric_limits<std::size_t>::max() / 2)
-      {
+  while (in.get(symbol) && symbol != '\n') {
+    if (length + 1 >= capacity) {
+      if (capacity > std::numeric_limits< std::size_t >::max() / 2) {
         std::free(source);
-        return fail;
+        source = nullptr;
+        return FAIL;
       }
-      capacity *= 2;
-      char *const grown = static_cast<char *>(std::realloc(source, capacity));
-      if (grown == nullptr)
-      {
+
+      const std::size_t new_capacity = capacity * 2;
+      char *const grown = static_cast< char * >(std::malloc(new_capacity));
+      if (grown == nullptr) {
         std::free(source);
-        return fail;
+        source = nullptr;
+        return FAIL;
       }
+
+      std::memcpy(grown, source, length);
+      std::free(source);
       source = grown;
+      capacity = new_capacity;
     }
+
     source[length++] = symbol;
   }
-  if (in.bad())
-  {
+
+  if (in.bad() || (length == 0 && in.eof())) {
     std::free(source);
-    return fail;
+    source = nullptr;
+    return FAIL;
   }
+
   source[length] = '\0';
-  return ok;
+  return OK;
 }
 
-bool removeLatin(const char *source, char *dest, std::size_t destSize,
-                 std::size_t &resultLength) noexcept
+char *poddubnyj::removeLatin(char *dest, const char *source) noexcept
 {
-  std::size_t outIndex = 0;
-  for (std::size_t index = 0; source[index] != '\0'; ++index)
-  {
-    if (!std::isalpha(static_cast<unsigned char>(source[index])))
-    {
-      if ((outIndex + 1) >= destSize)
-      {
-        return false;
-      }
-      dest[outIndex++] = source[index];
+  std::size_t out_index = 0;
+  for (std::size_t i = 0; source[i] != '\0'; ++i) {
+    if (!std::isalpha(static_cast< unsigned char >(source[i]))) {
+      dest[out_index++] = source[i];
     }
   }
-  if (outIndex >= destSize)
-  {
-    return false;
-  }
-  dest[outIndex] = '\0';
-  resultLength = outIndex;
-  return true;
+
+  dest[out_index] = '\0';
+  return dest;
 }
 
-bool mix(const char *first, const char *second, char *dest,
-         std::size_t destSize, std::size_t &resultLength) noexcept
+char *poddubnyj::mixStrings(char *dest, const char *first, const char *second) noexcept
 {
-  const std::size_t firstLength = std::strlen(first);
-  const std::size_t secondLength = std::strlen(second);
-  const std::size_t maxLength = (firstLength > secondLength) ? firstLength : secondLength;
-  std::size_t outIndex = 0;
-  for (std::size_t index = 0; index < maxLength; ++index)
-  {
-    if (index < firstLength)
-    {
-      if ((outIndex + 1) >= destSize)
-      {
-        return false;
-      }
-      dest[outIndex++] = first[index];
+  const std::size_t first_len = std::strlen(first);
+  const std::size_t second_len = std::strlen(second);
+  const std::size_t max_len = (first_len > second_len) ? first_len : second_len;
+
+  std::size_t out_index = 0;
+  for (std::size_t i = 0; i < max_len; ++i) {
+    if (i < first_len) {
+      dest[out_index++] = first[i];
     }
-    if (index < secondLength)
-    {
-      if ((outIndex + 1) >= destSize)
-      {
-        return false;
-      }
-      dest[outIndex++] = second[index];
+
+    if (i < second_len) {
+      dest[out_index++] = second[i];
     }
   }
-  if (outIndex >= destSize)
-  {
-    return false;
-  }
-  dest[outIndex] = '\0';
-  resultLength = outIndex;
-  return true;
-}
 
-int run()
-{
-  char *source = nullptr;
-  std::size_t length = 0;
-  if (read(std::cin, source, length) != ok)
-  {
-    std::cerr << "input or memory error\n";
-    return fail;
-  }
-
-  const char second[] = "def_";
-  const std::size_t mixedSize = length + sizeof(second);
-  char *const mixed = (mixedSize < length) ? nullptr
-                                           : static_cast<char *>(std::malloc(mixedSize));
-  std::size_t mixedLength = 0;
-  std::size_t removedLength = 0;
-  if (mixed == nullptr
-      || !mix(source, second, mixed, mixedSize, mixedLength)
-      || !removeLatin(source, source, length + 1, removedLength))
-  {
-    std::free(mixed);
-    std::free(source);
-    std::cerr << "internal error\n";
-    return fail;
-  }
-
-  std::cout.write(source, static_cast<std::streamsize>(removedLength));
-  std::cout << '\n';
-  std::cout.write(mixed, static_cast<std::streamsize>(mixedLength));
-  std::cout << '\n';
-
-  std::free(mixed);
-  std::free(source);
-  return ok;
-}
+  dest[out_index] = '\0';
+  return dest;
 }
 
 int main()
 {
-  return poddubnyj::run();
+  char *source = nullptr;
+  std::size_t length = 0;
+  if (poddubnyj::readLine(std::cin, source, length) != poddubnyj::OK) {
+    std::cerr << "error: input or memory error\n";
+    return poddubnyj::FAIL;
+  }
+
+  const char second[] = "def_";
+  if (length > std::numeric_limits< std::size_t >::max() - sizeof(second)) {
+    std::free(source);
+    std::cerr << "error: string too long\n";
+    return poddubnyj::FAIL;
+  }
+
+  const std::size_t mixed_size = length + sizeof(second);
+  char *const mixed = static_cast< char * >(std::malloc(mixed_size));
+  if (mixed == nullptr) {
+    std::free(source);
+    std::cerr << "error: memory allocation failed\n";
+    return poddubnyj::FAIL;
+  }
+
+  poddubnyj::mixStrings(mixed, source, second);
+  poddubnyj::removeLatin(source, source);
+
+  std::cout << source << '\n';
+  std::cout << mixed << '\n';
+
+  std::free(mixed);
+  std::free(source);
+  return poddubnyj::OK;
 }
