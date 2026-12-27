@@ -11,6 +11,15 @@ denisevich::Rectangle::Rectangle(rectangle_t input):
   }
 }
 
+denisevich::Rectangle::Rectangle(const Rectangle& other):
+  data_(other.data_)
+{}
+
+denisevich::Shape* denisevich::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
+
 double denisevich::Rectangle::getArea() const
 {
   return data_.height * data_.width;
