@@ -73,6 +73,7 @@ namespace evsyukov
 int main()
 {
   using namespace evsyukov;
+  constexpr int k_error = 1;
   constexpr double k_rect_width = 4.0;
   constexpr double k_rect_height = 2.0;
   constexpr double k_circle_x = 3.0;
@@ -97,7 +98,7 @@ int main()
     if (!std::cin || k <= 0.0)
     {
       std::cerr << "Error: invalid scaling parameters\n";
-      return 1;
+      return k_error;
     }
     scaleAll(shapes, k_shape_count, p, k);
     std::cout << "After scaling:\n";
@@ -106,7 +107,7 @@ int main()
   catch (const std::exception &e)
   {
     std::cerr << "Error: " << e.what() << '\n';
-    return 1;
+    return k_error;
   }
   return 0;
 }
