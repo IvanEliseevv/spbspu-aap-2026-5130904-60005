@@ -1,8 +1,8 @@
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
-#include <geometry.hpp>
-#include <demo.hpp>
+#include "../common/geometry.hpp"
+#include "../common/demo.hpp"
 
 namespace eliseev
 {
