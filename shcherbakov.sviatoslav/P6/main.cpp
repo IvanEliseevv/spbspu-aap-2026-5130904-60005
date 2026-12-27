@@ -12,6 +12,8 @@
 
 namespace shcherbakov
 {
+  const int error_failure = 1;
+
   void scaleShape(Shape & shape, const point_t & point, const double k)
   {
     const point_t before = shape.getFrameRect().pos;
@@ -139,12 +141,12 @@ int main()
     if (!(std::cin >> point.x >> point.y >> k))
     {
       std::cerr << "Input error\n";
-      return 1;
+      return shcherbakov::error_failure;
     }
     if (!std::isfinite(point.x) || !std::isfinite(point.y) || !std::isfinite(k) || k <= 0)
     {
       std::cerr << "Wrong scale\n";
-      return 1;
+      return shcherbakov::error_failure;
     }
 
     shcherbakov::scaleAll(shapes, point, k);
@@ -154,7 +156,7 @@ int main()
   catch (const std::exception & err)
   {
     std::cerr << err.what() << "\n";
-    return 1;
+    return shcherbakov::error_failure;
   }
   return 0;
 }
