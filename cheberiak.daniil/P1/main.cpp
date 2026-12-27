@@ -98,10 +98,10 @@ int main()
   const int exit_code_good = 0;
   const int exit_code_incorrect_input = 1;
   const int exit_code_short_seq = 2;
-  const std::size_t min_sequence_length_ = 3;
+  const std::size_t min_sequence_length = 3;
 
-  cheberiak::SumDup SumDup;
-  cheberiak::MonInc MonInc;
+  cheberiak::SumDup sum_dup;
+  cheberiak::MonInc mon_inc;
 
   bool mon_ok = true;
   bool sum_ok = true;
@@ -117,9 +117,9 @@ int main()
     {
       try
       {
-        MonInc(n);
+        mon_inc(n);
       }
-      catch (const std::overflow_error&)
+      catch (const std::overflow_error &)
       {
         mon_ok = false;
         std::cerr << "MonInc: counter overflow\n";
@@ -130,9 +130,9 @@ int main()
     {
       try
       {
-        SumDup(n);
+        sum_dup(n);
       }
-      catch (const std::overflow_error&)
+      catch (const std::overflow_error &)
       {
         sum_ok = false;
         std::cerr << "SumDup: counter overflow\n";
@@ -148,19 +148,19 @@ int main()
 
   if (mon_ok)
   {
-    std::cout << MonInc.getResult() << std::endl;
+    std::cout << mon_inc.getResult() << std::endl;
   }
 
   if (sum_ok)
   {
-    if (SumDup.getCount() < min_sequence_length_)
+    if (sum_dup.getCount() < min_sequence_length)
     {
       std::cerr << "Sequence is too short";
       sum_ok = false;
     }
     else
     {
-      std::cout << SumDup.getResult() << std::endl;
+      std::cout << sum_dup.getResult() << std::endl;
     }
   }
 
