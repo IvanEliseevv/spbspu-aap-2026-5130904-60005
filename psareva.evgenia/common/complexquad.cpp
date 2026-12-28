@@ -105,6 +105,11 @@ psareva::Complexquad::Complexquad(const point_t& a, const point_t& b, const poin
   validateComplexquadState(vertices_, vertices_count, center_);
 }
 
+psareva::Complexquad* psareva::Complexquad::clone() const
+{
+  return new Complexquad(*this);
+}
+
 double psareva::Complexquad::getArea() const
 {
   return calcTriangleArea(vertices_[0], center_, vertices_[3]) + calcTriangleArea(vertices_[1], center_, vertices_[2]);

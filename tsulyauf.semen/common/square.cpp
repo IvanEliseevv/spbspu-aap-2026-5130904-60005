@@ -2,6 +2,8 @@
 
 #include <stdexcept>
 
+#include "shapes/shape.hpp"
+
 tsulyauf::Square::Square(double side, point_t pos):
   side_(side),
   pos_(pos)
@@ -36,4 +38,9 @@ void tsulyauf::Square::move(point_t pos)
 void tsulyauf::Square::doScale(double k)
 {
   side_ *= k;
+}
+
+tsulyauf::Shape* tsulyauf::Square::clone() const
+{
+  return new Square(*this);
 }

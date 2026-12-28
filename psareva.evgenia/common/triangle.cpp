@@ -62,6 +62,11 @@ psareva::Triangle::Triangle(const point_t& a, const point_t& b, const point_t& c
   validateTriangle(vertices_, vertices_count);
 }
 
+psareva::Triangle* psareva::Triangle::clone() const
+{
+  return new Triangle(*this);
+}
+
 psareva::point_t psareva::Triangle::getCenter() const
 {
   return {

@@ -2,6 +2,8 @@
 
 #include <stdexcept>
 
+#include "shapes/shape.hpp"
+
 tsulyauf::Rectangle::Rectangle(double width, double height, point_t pos):
   figure_{width, height, pos}
 {
@@ -36,4 +38,9 @@ void tsulyauf::Rectangle::doScale(double k)
 {
   figure_.width *= k;
   figure_.height *= k;
+}
+
+tsulyauf::Shape* tsulyauf::Rectangle::clone() const
+{
+  return new Rectangle(*this);
 }

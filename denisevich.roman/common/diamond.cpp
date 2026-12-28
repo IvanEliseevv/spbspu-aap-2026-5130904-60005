@@ -13,6 +13,17 @@ denisevich::Diamond::Diamond(double dgx, double dgy, point_t c):
   }
 }
 
+denisevich::Diamond::Diamond(const Diamond& other):
+  diagx_(other.diagx_),
+  diagy_(other.diagy_),
+  center_(other.center_)
+{}
+
+denisevich::Shape* denisevich::Diamond::clone() const
+{
+  return new Diamond(*this);
+}
+
 double denisevich::Diamond::getArea() const
 {
   const double half = 0.5;

@@ -3,6 +3,8 @@
 #include <cmath>
 #include <stdexcept>
 
+#include "shapes/shape.hpp"
+
 namespace
 {
 
@@ -60,4 +62,9 @@ void tsulyauf::Rubber::doScale(double k)
 
   radius_external_ *= k;
   radius_internal_ *= k;
+}
+
+tsulyauf::Shape* tsulyauf::Rubber::clone() const
+{
+  return new Rubber(*this);
 }

@@ -15,6 +15,17 @@ denisevich::Bubble::Bubble(point_t c, point_t s, double r):
   }
 }
 
+denisevich::Bubble::Bubble(const Bubble& other):
+  rad_(other.rad_),
+  center_(other.center_),
+  strange_(other.strange_)
+{}
+
+denisevich::Shape* denisevich::Bubble::clone() const
+{
+  return new Bubble(*this);
+}
+
 double denisevich::Bubble::getArea() const
 {
   const double pi = std::acos(-1.0);
