@@ -24,6 +24,11 @@ psareva::Rectangle::Rectangle(const point_t& pos, double width, double height):
   validateRectangle(rect_);
 }
 
+psareva::Rectangle* psareva::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
+
 double psareva::Rectangle::getArea() const
 {
   return rect_.width * rect_.height;

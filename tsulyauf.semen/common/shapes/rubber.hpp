@@ -20,6 +20,8 @@ namespace tsulyauf
 
     void move(point_t pos) override;
 
+    Shape* clone() const override;
+
   private:
     double radius_external_;
     double radius_internal_;

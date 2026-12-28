@@ -11,6 +11,7 @@ namespace psareva
   {
   public:
     Triangle(const point_t& a, const point_t& b, const point_t& c);
+    Triangle* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& pos) override;
