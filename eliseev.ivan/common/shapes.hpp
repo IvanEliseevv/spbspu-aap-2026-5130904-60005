@@ -1,7 +1,7 @@
 #ifndef SHAPES_HPP
 #define SHAPES_HPP
 
-#include <shape.hpp>
+#include "shape.hpp"
 
 namespace eliseev
 {

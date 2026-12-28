@@ -1,7 +1,7 @@
 #ifndef GEOMETRY_HPP
 #define GEOMETRY_HPP
 
-#include <shape.hpp>
+#include "shape.hpp"
 
 namespace eliseev
 {
