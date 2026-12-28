@@ -1,7 +1,6 @@
 #include <cctype>
 #include <cstddef>
 #include <cstdlib>
-#include <cstring>
 #include <iostream>
 #include <limits>
 
@@ -41,7 +40,10 @@ int poddubnyj::readLine(std::istream &in, char *&source, std::size_t &length)
         return FAIL;
       }
 
-      std::memcpy(grown, source, length);
+      for (std::size_t i = 0; i < length; ++i) {
+        grown[i] = source[i];
+      }
+
       std::free(source);
       source = grown;
       capacity = new_capacity;
@@ -75,18 +77,16 @@ char *poddubnyj::removeLatin(char *dest, const char *source) noexcept
 
 char *poddubnyj::mixStrings(char *dest, const char *first, const char *second) noexcept
 {
-  const std::size_t first_len = std::strlen(first);
-  const std::size_t second_len = std::strlen(second);
-  const std::size_t max_len = (first_len > second_len) ? first_len : second_len;
-
   std::size_t out_index = 0;
-  for (std::size_t i = 0; i < max_len; ++i) {
-    if (i < first_len) {
-      dest[out_index++] = first[i];
+  std::size_t first_index = 0;
+  std::size_t second_index = 0;
+  while (first[first_index] != '\0' || second[second_index] != '\0') {
+    if (first[first_index] != '\0') {
+      dest[out_index++] = first[first_index++];
     }
 
-    if (i < second_len) {
-      dest[out_index++] = second[i];
+    if (second[second_index] != '\0') {
+      dest[out_index++] = second[second_index++];
     }
   }
 
