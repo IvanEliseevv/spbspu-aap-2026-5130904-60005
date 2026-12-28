@@ -1,7 +1,7 @@
 #ifndef CLONEABLE_SHAPE_HPP
 #define CLONEABLE_SHAPE_HPP
 
-#include <shape.hpp>
+#include "../common/shape.hpp"
 
 namespace eliseev
 {

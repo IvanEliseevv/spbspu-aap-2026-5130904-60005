@@ -1,7 +1,7 @@
 #include "composite-shape.hpp"
 
 #include <cmath>
-#include <geometry.hpp>
+#include "../common/geometry.hpp"
 #include <stdexcept>
 
 namespace eliseev
